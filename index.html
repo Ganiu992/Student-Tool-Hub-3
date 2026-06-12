@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentToolHub | NEGA S JR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Marquee Style */
+        .marquee {
+            background: linear-gradient(135deg, #f5576c, #f093fb);
+            padding: 12px 0;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .marquee marquee {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Header with Profile */
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: white;
+            border: 3px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .profile-info h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .profile-info .owner-badge {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .profile-info p {
+            color: #ccc;
+            margin-top: 8px;
+        }
+
+        /* Two Column Layout */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 25px;
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-left: 4px solid #f5576c;
+            padding-left: 15px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #ddd;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        select option {
+            background: #1a1a2e;
+        }
+
+        select:focus, input:focus {
+            background: rgba(255,255,255,0.25);
+        }
+
+        button {
+            background: linear-gradient(135deg, #f5576c, #f093fb);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        /* Course List */
+        .course-list {
+            margin-top: 25px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .course-item {
+            background: rgba(255,255,255,0.1);
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .course-grade {
+            font-weight: bold;
+            color: #f093fb;
+        }
+
+        .course-credits {
+            color: #ffd700;
+        }
+
+        .delete-course {
+            background: rgba(231, 76, 60, 0.8);
+            padding: 5px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.2), rgba(245, 87, 108, 0.2));
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .cgpa {
+            font-size: 48px;
+            font-weight: bold;
+            color: #f093fb;
+        }
+
+        /* Timetable Table */
+        .timetable {
+            overflow-x: auto;
+        }
+
+        .timetable table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .timetable th, .timetable td {
+            padding: 12px 8px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .timetable th {
+            background: rgba(245, 87, 108, 0.3);
+            font-weight: bold;
+        }
+
+        .timetable td {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .add-class {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .add-class input, .add-class select {
+            flex: 1;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- MARQUEE AT THE TOP -->
+        <div class="marquee">
+            <marquee behavior="scroll" direction="left" scrollamount="5">
+                🎓 WELCOME TO NEGA S JR CGPA WEBPAGE 🎓 | Calculate Your CGPA & Manage Your Timetable | Best of Luck! 📚✨
+            </marquee>
+        </div>
+
+        <!-- Header with Profile -->
+        <div class="header">
+            <div class="profile-img">
+                📚
+            </div>
+            <div class="profile-info">
+                <h1>NEGA S JR</h1>
+                <span class="owner-badge">👑 Owner & Maintainer</span>
+                <p>StudentToolHub | CGPA Calculator (0.0–5.0) + Timetable</p>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <!-- Left Column: CGPA Calculator -->
+            <div class="card">
+                <h2>📊 CGPA Calculator</h2>
+                <div class="form-group">
+                    <label>📝 Grade Letter</label>
+                    <select id="grade">
+                        <option value="5.0">A+ (5.0)</option>
+                        <option value="5.0">A (5.0)</option>
+                        <option value="4.0">B+ (4.0)</option>
+                        <option value="3.5">B (3.5)</option>
+                        <option value="3.0">C+ (3.0)</option>
+                        <option value="2.5">C (2.5)</option>
+                        <option value="2.0">D (2.0)</option>
+                        <option value="1.0">E (1.0)</option>
+                        <option value="0.0">F (0.0)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>📚 Credits</label>
+                    <input type="number" id="credits" placeholder="Enter credits (0-6)" value="3" min="0" max="6" step="0.5">
+                </div>
+                <button id="addCourseBtn">+ Add Course</button>
+                <button id="resetBtn" class="btn-danger" style="margin-top: 10px;">🗑️ Reset All Courses</button>
+
+                <div class="course-list" id="courseList">
+                    <p style="text-align: center; color: #aaa;">No courses added yet</p>
+                </div>
+
+                <div class="result" id="result">
+                    <p>Your CGPA</p>
+                    <div class="cgpa" id="cgpaValue">0.00</div>
+                    <p id="gradeStatus">No courses added</p>
+                </div>
+            </div>
+
+            <!-- Right Column: Timetable -->
+            <div class="card">
+                <h2>📅 Weekly Timetable</h2>
+                <div class="timetable">
+                    <table id="timetableTable">
+                        <thead>
+                            <tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>8:00 - 10:00</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>10:00 - 12:00</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>12:00 - 14:00</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>14:00 - 16:00</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                            <tr><td>16:00 - 18:00</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 12px; margin-top: 15px; color: #aaa; text-align: center;">💡 Click any cell to edit your timetable</p>
+                <button id="saveTimetableBtn" class="btn-secondary">💾 Save Timetable</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let courses = [];
+
+        function updateCGPA() {
+            const courseListDiv = document.getElementById('courseList');
+            const cgpaSpan = document.getElementById('cgpaValue');
+            const gradeStatus = document.getElementById('gradeStatus');
+
+            if (courses.length === 0) {
+                courseListDiv.innerHTML = '<p style="text-align: center; color: #aaa;">No courses added yet</p>';
+                cgpaSpan.innerText = '0.00';
+                gradeStatus.innerText = 'No courses added';
+                return;
+            }
+
+            let totalPoints = 0;
+            let totalCredits = 0;
+
+            courses.forEach(course => {
+                totalPoints += course.points * course.credits;
+                totalCredits += course.credits;
+            });
+
+            const cgpa = totalCredits > 0 ? (totalPoints / totalCredits) : 0;
+            cgpaSpan.innerText = cgpa.toFixed(2);
+
+            if (cgpa >= 4.5) gradeStatus.innerText = '🏆 Excellent! First Class';
+            else if (cgpa >= 3.5) gradeStatus.innerText = '🎉 Good! Second Class Upper';
+            else if (cgpa >= 2.5) gradeStatus.innerText = '👍 Average! Second Class Lower';
+            else if (cgpa >= 1.5) gradeStatus.innerText = '⚠️ Below Average - Work Harder!';
+            else gradeStatus.innerText = '❌ Poor - Need Improvement!';
+
+            courseListDiv.innerHTML = '';
+            courses.forEach((course, index) => {
+                const div = document.createElement('div');
+                div.className = 'course-item';
+                div.innerHTML = `
+                    <span><strong>${course.grade}</strong> - ${course.credits} credit(s)</span>
+                    <span class="course-grade">${course.points.toFixed(2)} GPA</span>
+                    <span class="delete-course" data-index="${index}">✖️ Delete</span>
+                `;
+                courseListDiv.appendChild(div);
+            });
+
+            document.querySelectorAll('.delete-course').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const idx = parseInt(btn.dataset.index);
+                    courses.splice(idx, 1);
+                    updateCGPA();
+                });
+            });
+        }
+
+        document.getElementById('addCourseBtn').addEventListener('click', () => {
+            const gradeSelect = document.getElementById('grade');
+            const creditsInput = document.getElementById('credits');
+
+            const gradeText = gradeSelect.options[gradeSelect.selectedIndex].text.split(' ')[0];
+            const points = parseFloat(gradeSelect.value);
+            let credits = parseFloat(creditsInput.value);
+
+            if (isNaN(credits) || credits <= 0) {
+                alert('Please enter valid credits (greater than 0)');
+                return;
+            }
+
+            courses.push({ grade: gradeText, credits: credits, points: points });
+            updateCGPA();
+            creditsInput.value = '3';
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to reset all courses?')) {
+                courses = [];
+                updateCGPA();
+            }
+        });
+
+        function saveTimetable() {
+            const table = document.getElementById('timetableTable');
+            const data = [];
+            for (let i = 1; i < table.rows.length; i++) {
+                const row = [];
+                for (let j = 1; j < table.rows[i].cells.length; j++) {
+                    row.push(table.rows[i].cells[j].innerText);
+                }
+                data.push(row);
+            }
+            localStorage.setItem('studentTimetable', JSON.stringify(data));
+            alert('Timetable saved!');
+        }
+
+        function loadTimetable() {
+            const saved = localStorage.getItem('studentTimetable');
+            if (saved) {
+                const data = JSON.parse(saved);
+                const table = document.getElementById('timetableTable');
+                for (let i = 1; i < table.rows.length && i-1 < data.length; i++) {
+                    for (let j = 1; j < table.rows[i].cells.length && j-1 < data[i-1].length; j++) {
+                        table.rows[i].cells[j].innerText = data[i-1][j-1];
+                    }
+                }
+            }
+        }
+
+        document.getElementById('saveTimetableBtn').addEventListener('click', saveTimetable);
+        loadTimetable();
+    </script>
+</body>
+</html>
